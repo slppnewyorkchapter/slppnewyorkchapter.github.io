@@ -5,12 +5,13 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Update Your Contact Details – SLPP NY Chapter</title>
 <meta name="robots" content="noindex">
-<meta name="description" content="Choose your name and confirm your phone, email and WhatsApp details for the SLPP New York Chapter directory. Takes 1 minute.">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="Confirm your phone, email and WhatsApp details for the SLPP New York Chapter directory. Takes 1 minute.">
 <!-- WhatsApp / Facebook / iMessage link preview -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="SLPP North America – New York Chapter">
 <meta property="og:title" content="Update Your Contact Details – SLPP NY Chapter">
-<meta property="og:description" content="Choose your name and confirm your phone, email and WhatsApp details. Takes 1 minute.">
+<meta property="og:description" content="Your personal link to confirm your phone, email and WhatsApp details. Takes 1 minute.">
 <meta property="og:url" content="https://slppnewyorkchapter.github.io/contact.html">
 <meta property="og:image" content="https://slppnewyorkchapter.github.io/contact-og.jpg">
 <meta property="og:image:secure_url" content="https://slppnewyorkchapter.github.io/contact-og.jpg">
@@ -31,9 +32,17 @@
 <body>
   <div class="bar">SLPP North America – New York Chapter</div>
 
-  <!-- Paste your Apps Script Web app URL (ends in /exec) in BOTH places below. -->
-  <iframe src="https://script.google.com/macros/s/AKfycbyun6lOf6gtPFW-TTiFfAqdb8HRLB8i60zcxNeWVg29Gxd82B8ow12pSsaoSTAZ_zMYDQ/exec" title="Update your contact details"></iframe>
+  <iframe id="form" title="Update your contact details"></iframe>
+  <p class="alt">Form not showing? <a id="alt" href="https://script.google.com/macros/s/AKfycbyun6lOf6gtPFW-TTiFfAqdb8HRLB8i60zcxNeWVg29Gxd82B8ow12pSsaoSTAZ_zMYDQ/exec" target="_blank" rel="noopener">Open it in a new page</a>.</p>
 
-  <p class="alt">Form not showing? <a href="https://script.google.com/macros/s/AKfycbyun6lOf6gtPFW-TTiFfAqdb8HRLB8i60zcxNeWVg29Gxd82B8ow12pSsaoSTAZ_zMYDQ/exec" target="_blank" rel="noopener">Open it in a new page</a>.</p>
+  <script>
+    // Passes a member's personal code (?k=…) from this page to the form, so the form opens
+    // straight to that member's own details. Without a code, the form only accepts new people.
+    var APP = 'https://script.google.com/macros/s/AKfycbyun6lOf6gtPFW-TTiFfAqdb8HRLB8i60zcxNeWVg29Gxd82B8ow12pSsaoSTAZ_zMYDQ/exec';
+    var k = (new URLSearchParams(location.search).get('k') || '').toLowerCase();
+    var src = /^[a-f0-9]{32}$/.test(k) ? APP + '?k=' + k : APP;
+    document.getElementById('form').src = src;
+    document.getElementById('alt').href = src;
+  </script>
 </body>
 </html>
